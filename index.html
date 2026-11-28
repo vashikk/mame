@@ -16,11 +16,25 @@
             justify-content: center;
             align-items: center;
             cursor: pointer;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         }
         video {
             width: 100vw;
             height: 100vh;
             object-fit: contain;
+        }
+        #playOverlay {
+            position: fixed;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.65);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            padding: 16px 28px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 500;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
         }
         @media screen and (orientation: portrait) {
             video {
@@ -29,23 +43,33 @@
                 height: 100vw;
                 max-width: none;
             }
+            #playOverlay {
+                transform: rotate(90deg);
+            }
         }
     </style>
 </head>
 <body>
-    <video id="myVideo" src="video.mp4" autoplay muted loop playsinline></video>
+    <div id="playOverlay">▶ Нажмите, чтобы смотреть</div>
+    <video id="myVideo" src="video.mp4" preload="metadata" playsinline></video>
 
     <script>
         const video = document.getElementById('myVideo');
+        const overlay = document.getElementById('playOverlay');
+
         document.body.addEventListener('click', () => {
-            if (video.muted) {
+            if (video.paused) {
                 video.muted = false;
                 video.play();
-            } else if (video.paused) {
-                video.play();
+                overlay.style.opacity = '0';
             } else {
                 video.pause();
+                overlay.style.opacity = '1';
             }
+        });
+
+        video.addEventListener('ended', () => {
+            overlay.style.opacity = '1';
         });
     </script>
 </body>
