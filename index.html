@@ -15,6 +15,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            cursor: pointer;
         }
         video {
             width: 100vw;
@@ -32,6 +33,20 @@
     </style>
 </head>
 <body>
-    <video id="myVideo" src="video.mp4" autoplay muted playsinline controls></video>
+    <video id="myVideo" src="video.mp4" autoplay muted loop playsinline></video>
+
+    <script>
+        const video = document.getElementById('myVideo');
+        document.body.addEventListener('click', () => {
+            if (video.muted) {
+                video.muted = false;
+                video.play();
+            } else if (video.paused) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        });
+    </script>
 </body>
 </html>
